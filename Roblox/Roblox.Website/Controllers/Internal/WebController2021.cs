@@ -95,6 +95,13 @@ public class WebController2021 : ControllerBase
         return await GetPage("dashboard");
     }
 
+    [HttpGet("/auth/home")]
+    public IActionResult GetAuthHome()
+    {
+        Response.Headers.CacheControl = "private, no-store";
+        return Redirect(userSession == null ? "/auth/accountlogin" : "/home");
+    }
+
     [HttpGet("/trades")]
     public async Task<IActionResult> GetTrades()
     {
